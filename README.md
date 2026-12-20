@@ -16,7 +16,7 @@ Zaprojektowana pod **Next.js 16 + React 19 + Tailwind CSS v4** zgodnie ze standa
 ### Opcja 1: Instalacja jako paczka prosto z GitHuba (`@wzrost/ui`)
 
 ```bash
-pnpm add github:<TWOJ-LOGIN>/wzrost-ui
+pnpm add github:studiowzrost/ui
 ```
 
 1. Zaimportuj style biblioteki w swoim `globals.css`:
@@ -44,13 +44,13 @@ Jeśli chcesz mieć pełny kod źródłowy komponentów bezpośrednio w swoim re
 
 ```bash
 # 1. Skopiuj helper cn.ts i wzrost-ui.css
-npx github:<TWOJ-LOGIN>/wzrost-ui init
+npx github:studiowzrost/ui init
 
 # 2. Wyświetl listę wszystkich 108 komponentów
-npx github:<TWOJ-LOGIN>/wzrost-ui list
+npx github:studiowzrost/ui list
 
 # 3. Dodaj wybrane komponenty (CLI samo dociąga zależności wewnętrzne!)
-npx github:<TWOJ-LOGIN>/wzrost-ui add kanban-board notification-center copy-button
+npx github:studiowzrost/ui add kanban-board notification-center copy-button
 ```
 
 ---
