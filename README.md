@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# @wzrost/ui — Zero-Dependency UI/UX Component Library
 
-## Getting Started
+Autorska biblioteka **108 komponentów UI/UX, sekcji marketingowych, modułów SaaS & CRM oraz gotowych widoków złożonych** z animacjami 60/120 fps — zbudowana bez zewnętrznych bibliotek animacji (`motion` / GSAP).
 
-First, run the development server:
+Zaprojektowana pod **Next.js 16 + React 19 + Tailwind CSS v4** zgodnie ze standardem **Wzrost Studio**:
+- Zero ciężkich runtime'ów animacji (tylko czysty CSS `linear()`, `cubic-bezier(0.32, 0.72, 0, 1)`, `requestAnimationFrame`, Pointer Events, `IntersectionObserver`, `View Transitions API`)
+- Koncentryczne zaokrąglenia (`R_wew = max(4px, R_zew − padding)`)
+- Gesty 1:1 (`/gestures`) z oporem rubber-band i fizyką `velocity`
+- 20 reguł Motion & UX Craft (wyjścia 20% krótsze, `scale 0.97` przy wcisku, `crossfade icons + blur`, `pulse to confirm`, `30ms` stagger, pełne `prefers-reduced-motion`)
+- Pełny parytet **Light / Dark Mode**
+
+---
+
+## Jak używać w innym projekcie
+
+### Opcja 1: Instalacja jako paczka prosto z GitHuba (`@wzrost/ui`)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm add github:<TWOJ-LOGIN>/wzrost-ui
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Zaimportuj style biblioteki w swoim `globals.css`:
+```css
+@import "tailwindcss";
+@import "@wzrost/ui/styles.css";
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Importuj gotowe komponenty bezpośrednio w React/Next.js:
+```tsx
+import {
+  KanbanBoard,
+  NotificationCenter,
+  CopyButton,
+  KpiCard,
+  CrmDashboardTemplate,
+} from "@wzrost/ui";
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### Opcja 2: Kopiowanie pojedynczych komponentów 1 komendą (styl shadcn)
 
-To learn more about Next.js, take a look at the following resources:
+Jeśli chcesz mieć pełny kod źródłowy komponentów bezpośrednio w swoim repo (`src/components/ui/...`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# 1. Skopiuj helper cn.ts i wzrost-ui.css
+npx github:<TWOJ-LOGIN>/wzrost-ui init
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 2. Wyświetl listę wszystkich 108 komponentów
+npx github:<TWOJ-LOGIN>/wzrost-ui list
 
-## Deploy on Vercel
+# 3. Dodaj wybrane komponenty (CLI samo dociąga zależności wewnętrzne!)
+npx github:<TWOJ-LOGIN>/wzrost-ui add kanban-board notification-center copy-button
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Opcja 3: Lokalny Component Playground (podgląd na żywo)
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Otwórz [http://localhost:3000](http://localhost:3000) — masz podgląd `Desktop / Tablet / Mobile`, przełącznik `Dark / Light`, spowolnienie animacji (`1x / 0.5x / 0.25x`), `Replay`, podgląd kodu + kopiowanie oraz interaktywną Roadmapę.
+
+---
+
+## Zawartość pakietu (108 komponentów)
+- **Fundamenty (`foundations`)**: Typography Scale, Layered Elevation Surfaces, Concentric Radius, Motion Tokens
+- **Przyciski (`buttons`)**: Primary, Shimmer, Magnetic, SlideFill, Stateful, Tactile 3D, CopyButton, IconButton, SpringToggle
+- **Formularze (`forms`)**: FloatingInput + walidacja, SearchInput, AutoResizeTextarea, Combobox, ChoiceControls, RangeSlider, DateRangePicker, FileDropzone, OtpInput, MultiStepWizard
+- **Nawigacja (`navigation`)**: FloatingNavbar, MegaMenu (merged/detached), MobileMenu, AnimatedTabs, CommandPalette (`⌘K`), ScrollProgress, Breadcrumbs, MacDock
+- **Nakładki (`overlays`)**: Dialog, Drawer (gesty 1:1), BottomSheet (snap points + rubber-band), DropdownMenu (merged/detached), Tooltip (group delay)
+- **Feedback (`feedback`)**: ToastStack (swipe 1:1), Skeleton, EmptyState, StatusBadge, Progress
+- **Karty, Tekst, Media (`cards`, `text`, `media`)**: Spotlight, 3D Tilt, Glass, Expandable, Bento, StickyStack, WordFlip, TextScramble, Odometer, ScrollHighlight, Marquee, Lightbox FLIP, Before/After, PhysicsCarousel, VideoShowcase, ParallaxImage
+- **Sekcje sprzedażowe (`sections`)**: 4× Hero, LogoWall, TestimonialsWall (pion/poziom), Pricing, ComparisonTable, ScrollTimeline, FAQ, StickyHowItWorks, BigCtaFooter
+- **Dane i WOW (`data`, `wow`, `motion`)**: KpiCard, DataTable (FLIP), AnimatedCharts (Bar/Line/Donut), CustomCursor, HorizontalScroll, DragToReorder, ViewTransitions, ScrollReveal, ParallaxLayer, MagneticWrapper, SmoothScroll
+- **Pakiet SaaS & CRM (`saas`, `crm`, `templates`)**: CollapsibleSidebar, iOS NotificationCenter, FilterBar, OnboardingChecklist, AuthCard, TeamRolesManager, ApiKeysManager, HoldToConfirm, KanbanBoard 1:1, RecordInspector, ActivityFeed, InlineEditableField, AvatarStackPicker, SplitInbox, UsageQuota, BillingInvoices, SettingsMatrix, ScheduleWeekGrid, ActivityHeatmap, ConversionFunnel, TreeView + 3 gotowe widoki złożone (`fullBleed`).
+
+## Licencja
+
+MIT © Wzrost Studio

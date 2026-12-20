@@ -1,17 +1,48 @@
 {
-  "name": "uicomp-init",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@wzrost/ui",
+  "version": "1.0.0",
+  "description": "Zero-dependency, 60/120fps React & Tailwind CSS v4 UI/UX component library + SaaS & CRM pack by Wzrost Studio.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles/wzrost-ui.css"
+  },
+  "bin": {
+    "wzrost-ui": "./bin/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "src/components/ui",
+    "src/lib",
+    "src/styles"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:lib": "node scripts/build-lib.mjs",
+    "prepare": "node scripts/build-lib.mjs",
     "start": "next start",
     "lint": "eslint"
   },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
   "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
